@@ -17,6 +17,7 @@ def generate_html():
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google-site-verification" content="t_cLvLaQeHhhwwosGx68zP6kvHr2OXH1l5Uvcs0F52I" />
     <title>{product_name} - {primary_keyword}</title>
     <style>
         :root {{
