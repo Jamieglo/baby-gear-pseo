@@ -244,7 +244,7 @@ def generate_html():
             
             # Handle image_url presence
             if image_url and image_url.strip():
-                image_tag = f'<img src="{image_url.strip()}" alt="{product_name}" style="width:100%; max-width:300px; height:auto; border-radius:8px; margin-bottom:15px;">'
+                image_tag = f"<img src='{image_url.strip()}' alt='{product_name}' style='width:100%; max-width:300px; height:auto; border-radius:8px; margin-bottom:15px;'>"
             else:
                 image_tag = ""
             
