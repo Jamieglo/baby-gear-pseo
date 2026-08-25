@@ -46,14 +46,6 @@ def generate_html():
             padding: 40px;
             margin-bottom: 30px;
         }}
-        .product-image {{
-            width: 100%;
-            height: auto;
-            max-height: 400px;
-            object-fit: cover;
-            border-radius: 8px;
-            margin-bottom: 25px;
-        }}
         h1 {{
             font-size: 2.2rem;
             color: #111;
@@ -172,7 +164,7 @@ def generate_html():
         <!-- Main Product Card -->
         <div class="card">
             <span class="keyword-tag">{primary_keyword}</span>
-            <img src="{image_url}" alt="{product_name}" class="product-image">
+            {image_tag}
             <h1>{product_name}</h1>
             
             <div class="intro">
@@ -234,6 +226,7 @@ def generate_html():
     # Read CSV and generate pages
     with open(INPUT_CSV, 'r', encoding='utf-8') as f:
         reader = csv.DictReader(f)
+        is_first = True
         for row in reader:
             slug = row['slug']
             primary_keyword = row['primary_keyword']
@@ -247,6 +240,12 @@ def generate_html():
             # Formulate the affiliate URL using the ASIN
             tagged_link = f"https://www.amazon.co.uk/dp/{asin}?tag={AMAZON_TRACKING_ID}"
             
+            # Handle image_url presence
+            if image_url and image_url.strip():
+                image_tag = f'<img src="{image_url.strip()}" alt="{product_name}" style="width:100%; max-width:300px; height:auto; border-radius:8px; margin-bottom:15px;">'
+            else:
+                image_tag = ""
+            
             # Format HTML
             html_content = html_template.format(
                 primary_keyword=primary_keyword,
@@ -254,7 +253,7 @@ def generate_html():
                 constraint_use_case=constraint_use_case,
                 key_spec=key_spec,
                 unique_tip=unique_tip,
-                image_url=image_url,
+                image_tag=image_tag,
                 tagged_link=tagged_link
             )
             
@@ -264,6 +263,13 @@ def generate_html():
                 out_f.write(html_content)
             
             print(f"Generated: {output_path}")
+            
+            # Write first page as index.html in the root folder
+            if is_first:
+                with open("index.html", 'w', encoding='utf-8') as root_f:
+                    root_f.write(html_content)
+                print("Generated: index.html (root)")
+                is_first = False
 
 if __name__ == "__main__":
     generate_html()
