@@ -1,8 +1,9 @@
 import csv
 import os
+import urllib.parse
 
 # Config
-AMAZON_TRACKING_ID = "yourtag-21"
+AMAZON_TRACKING_ID = "babygear25-21"
 OUTPUT_DIR = "output"
 INPUT_CSV = "data.csv"
 
@@ -237,8 +238,9 @@ def generate_html():
             image_url = row['image_url']
             asin = row['asin']
             
-            # Formulate the affiliate URL using the ASIN
-            tagged_link = f"https://www.amazon.co.uk/dp/{asin}?tag={AMAZON_TRACKING_ID}"
+            # Formulate the affiliate URL using a targeted search query structure
+            encoded_product_name = urllib.parse.quote_plus(product_name)
+            tagged_link = f"https://www.amazon.co.uk/s?k={encoded_product_name}&tag={AMAZON_TRACKING_ID}"
             
             # Handle image_url presence
             if image_url and image_url.strip():
